@@ -150,7 +150,10 @@ fw_patch_jb:
 .PHONY: restore_get_shsh restore
 
 restore_get_shsh:
-	cd $(VM_DIR) && "$(CURDIR)/$(IDEVICERESTORE)" -e -y ./iPhone*_Restore -t
+	cd $(VM_DIR) && \
+		IDEVICERESTORE="$(CURDIR)/$(IDEVICERESTORE)" \
+		IDEVICEINFO="$(CURDIR)/$(LIMD_PREFIX)/bin/ideviceinfo" \
+		bash "$(CURDIR)/$(SCRIPTS)/restore_get_shsh.sh" $(RESTORE_FLAGS)
 
 restore:
 	cd $(VM_DIR) && "$(CURDIR)/$(IDEVICERESTORE)" -e -y ./iPhone*_Restore
